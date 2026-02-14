@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Support via Solana Wallet</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #007f5f, #00b894);
+    color: #e0f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: rgba(0, 47, 52, 0.85);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 360px;
+    box-shadow: 0 0 20px rgba(0,255,180,0.5);
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+  .instructions {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: #a7ffeb;
+  }
+  #verifySection, #walletSection {
+    margin-top: 20px;
+  }
+  input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  label {
+    font-size: 1.1rem;
+    user-select: none;
+    color: #b2f7ef;
+  }
+  button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background-color: #007f5f;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #d1fff1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 255, 180, 0.7);
+    transition: background-color 0.3s ease;
+  }
+  button:disabled {
+    background-color: #00402a;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  button:hover:not(:disabled) {
+    background-color: #00b894;
+  }
+  .wallet-box {
+    background: #00332f;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: monospace;
+    font-size: 1.1rem;
+    user-select: all;
+    word-break: break-all;
+    color: #a7ffeb;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 10px #00ffc3;
+  }
+  #message {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #7cffb2;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Support This Project</h2>
+  <p class="instructions">Please confirm you are a real supporter by verifying below.</p>
+
+  <div id="verifySection">
+    <input type="checkbox" id="confirmCheckbox" />
+    <label for="confirmCheckbox">I confirm I want to support this project</label>
+    <button id="verifyBtn" disabled>Show Wallet Address</button>
+  </div>
+
+  <div id="walletSection" style="display:none;">
+    <p>Send your donations to this Solana wallet:</p>
+    <div class="wallet-box" id="walletAddress">
+      C7A4MBN2GLZcr5GMz8orfNnyaDeyr5ETftwXiUonhHQo
+    </div>
+    <button id="copyBtn">Copy Wallet Address</button>
+    <div id="message"></div>
+  </div>
+</div>
+
+<script>
+  const checkbox = document.getElementById('confirmCheckbox');
+  const verifyBtn = document.getElementById('verifyBtn');
+  const walletSection = document.getElementById('walletSection');
+  const verifySection = document.getElementById('verifySection');
+  const copyBtn = document.getElementById('copyBtn');
+  const message = document.getElementById('message');
+  const walletAddress = document.getElementById('walletAddress').innerText.trim();
+
+  checkbox.addEventListener('change', () => {
+    verifyBtn.disabled = !checkbox.checked;
+    message.innerText = '';
+  });
+
+  verifyBtn.addEventListener('click', () => {
+    verifySection.style.display = 'none';
+    walletSection.style.display = 'block';
+  });
+
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(walletAddress).then(() => {
+      message.innerText = 'Wallet address copied to clipboard!';
+      setTimeout(() => (message.innerText = ''), 3000);
+    }).catch(() => {
+      message.innerText = 'Failed to copy. Please copy manually.';
+    });
+  });
+</script>
+</body>
+</html>
